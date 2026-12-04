@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pymetrology: GUM-compliant metrological characterisation of low-cost data acquisition chains"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/ThermalProjects/pymetrology"
+authors:
+  - family-names: "Ferrer Pareja"
+    given-names: "Miguel F."
+    orcid: "https://orcid.org/0009-0000-7518-3583"
+    affiliation: "SIANI, Universidad de Las Palmas de Gran Canaria"
+keywords:
+  - metrology
+  - measurement uncertainty
+  - GUM
+  - ADC
+  - data acquisition
