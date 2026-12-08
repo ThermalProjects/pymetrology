@@ -2,6 +2,8 @@
 
 **GUM-compliant metrological characterisation of low-cost data acquisition chains.**
 
+Created and maintained by **Miguel F. Ferrer Pareja** ([ORCID](https://orcid.org/0009-0000-7518-3583)), PhD candidate in the Doctoral Programme in Telecommunication Technologies and Computational Engineering, University Institute of Intelligent Systems and Numerical Applications in Engineering (SIANI), University of Las Palmas de Gran Canaria.
+
 `pymetrology` turns raw readings from a sensor + microcontroller + ADC chain
 (Arduino, ESP32, Raspberry Pi Pico, ...) into the figures a measurement needs
 before it can be trusted: resolution, noise, effective number of bits,
@@ -58,10 +60,6 @@ print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 
 If you use `pymetrology` in your research, please cite it using the metadata
 in [`CITATION.cff`](CITATION.cff).
-
-## Acknowledgements
-
-Developed at SIANI, Universidad de Las Palmas de Gran Canaria.
 
 ## License
 
