@@ -9,7 +9,9 @@ Created and maintained by **Miguel F. Ferrer Pareja** ([ORCID](https://orcid.org
 before it can be trusted: resolution, noise, effective number of bits,
 calibration, sampling adequacy, drift and a GUM uncertainty budget.
 
-> Status: alpha (v0.1). Only the `adc` module is available.
+> Status: alpha. Available modules: `adc`, `evaluation`, `propagation`,
+> `montecarlo` and `calibration`. Each function is verified against a worked
+> example of the document it implements (see `tests/`).
 
 ## Installation
 
@@ -39,7 +41,7 @@ v = np.loadtxt("sine_codes.csv") * lsb(3.3, 12)       # near full-scale sine
 print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 ```
 
-## Features (v0.1)
+## Features
 
 | Function | What it gives | Reference |
 |---|---|---|
@@ -47,13 +49,26 @@ print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 | `characterize_noise` | RMS and peak-to-peak noise, effective and noise-free resolution, type A uncertainty of the mean corrected for autocorrelation | GUM 4.2 |
 | `code_histogram` | Code histogram and missing codes | IEEE 1241 |
 | `enob_sine` | Four-parameter sine fit, SINAD and ENOB | IEEE 1057, IEEE 1241 |
+| `type_a`, `type_b_*` | Type A and Type B standard uncertainties with degrees of freedom | GUM 4.2, 4.3, G.4.2 |
+| `propagate` | Uncertainty budget by the law of propagation, uncorrelated or correlated inputs; Welch–Satterthwaite; expanded uncertainty | GUM 5.1, 5.2, G.4, G.6 |
+| `propagate_multivariate` | Covariance and correlation of several output quantities | JCGM 102 6.2 |
+| `monte_carlo`, `validate_gum` | Propagation of distributions, symmetric or shortest coverage intervals, validation of the GUM framework | JCGM 101 |
+| `fit_linear_basis`, `chi2_test` | Calibration functions linear in their parameters with uncertainty in y or in x and y; chi-squared test; inverse evaluation | GUM H.3, ISO/TS 28037 |
+| `fit_steinhart_hart`, `select_steinhart_hart` | Thermistor calibration (3- or 4-term Steinhart–Hart) with temperature uncertainty | Steinhart & Hart (1968) |
+
+### Verification
+
+| Test file | Worked example |
+|---|---|
+| `test_gum_h1.py` | GUM H.1, end-gauge calibration |
+| `test_gum_h2.py` | GUM H.2, simultaneous resistance and reactance (correlated inputs, several outputs) |
+| `test_calibration.py` | GUM H.3, thermometer calibration; ISO/TS 28037 closed-form results |
+| `test_montecarlo.py` | JCGM 101 9.2, additive model with normal and rectangular inputs |
 
 ## Roadmap
 
-- `calibration`: calibration against a certified reference, with uncertainty in both axes
 - `sampling`: minimum sampling rate and anti-aliasing filter from the system dynamics
 - `drift`: long-term drift and Allan deviation
-- `uncertainty`: full GUM uncertainty budget per measurand
 - `report`: Markdown/HTML report for supplementary material
 
 ## Citation
