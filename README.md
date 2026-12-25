@@ -10,7 +10,7 @@ before it can be trusted: resolution, noise, effective number of bits,
 calibration, sampling adequacy, drift and a GUM uncertainty budget.
 
 > Status: alpha. Available modules: `adc`, `evaluation`, `propagation`,
-> `montecarlo` and `calibration`. Each function is verified against a worked
+> `montecarlo`, `calibration`, `thermistor` and `transfer`. Each function is verified against a worked
 > example of the document it implements (see `tests/`).
 
 ## Installation
@@ -55,6 +55,8 @@ print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 | `monte_carlo`, `validate_gum` | Propagation of distributions, symmetric or shortest coverage intervals, validation of the GUM framework | JCGM 101 |
 | `fit_linear_basis`, `chi2_test` | Calibration functions linear in their parameters with uncertainty in y or in x and y; chi-squared test; inverse evaluation | GUM H.3, ISO/TS 28037 |
 | `fit_steinhart_hart`, `select_steinhart_hart` | Thermistor calibration (3- or 4-term Steinhart–Hart) with temperature uncertainty | Steinhart & Hart (1968) |
+| `divider_ratio`, `ice_point_anchor`, `IcePointBetaCalibration` | NTC channel in a ratiometric divider anchored at the ice point (one or more runs), beta model, temperature with its uncertainty budget | GUM 4.2, 4.3.7, 5.1 |
+| `transfer_offset` | Transfer calibration of a sensor against a calibrated reference: offset of paired readings, Type A with autocorrelation, budget | GUM 4.2, 5.1, F.2.2.1 |
 
 ### Verification
 
@@ -64,6 +66,8 @@ print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 | `test_gum_h2.py` | GUM H.2, simultaneous resistance and reactance (correlated inputs, several outputs) |
 | `test_calibration.py` | GUM H.3, thermometer calibration; ISO/TS 28037 closed-form results |
 | `test_montecarlo.py` | JCGM 101 9.2, additive model with normal and rectangular inputs |
+| `test_thermistor.py` | Recovery of the beta model at the anchor and in range; analytic vs numeric sensitivities |
+| `test_transfer.py` | Recovery of a known offset; quadrature of the budget; coverage of the Type A interval with correlated noise |
 
 ## Roadmap
 

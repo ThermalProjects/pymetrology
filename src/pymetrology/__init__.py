@@ -20,6 +20,12 @@ calibration
     Least-squares calibration functions linear in their parameters, with
     uncertainty in y or in x and y, chi-squared test and inverse evaluation
     (GUM H.3, ISO/TS 28037); Steinhart-Hart thermistor calibration.
+thermistor
+    NTC thermistor channels read through a ratiometric divider and anchored
+    at the ice point, with a beta model and its uncertainty budget.
+transfer
+    Transfer calibration of a sensor against a calibrated reference
+    (offset of paired readings with its uncertainty budget).
 
 Planned: drift (Allan deviation), sampling, report.
 """
@@ -70,8 +76,16 @@ from .calibration import (
     select_steinhart_hart,
     straight_line_basis,
 )
+from .thermistor import (
+    T0_ICE,
+    IcePointAnchor,
+    IcePointBetaCalibration,
+    divider_ratio,
+    ice_point_anchor,
+)
+from .transfer import TransferOffset, transfer_offset
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "NoiseReport",
@@ -110,5 +124,12 @@ __all__ = [
     "fit_steinhart_hart",
     "select_steinhart_hart",
     "straight_line_basis",
+    "T0_ICE",
+    "IcePointAnchor",
+    "IcePointBetaCalibration",
+    "divider_ratio",
+    "ice_point_anchor",
+    "TransferOffset",
+    "transfer_offset",
     "__version__",
 ]
