@@ -3,6 +3,14 @@ message: "If you use this software, please cite it as below."
 title: "pymetrology: GUM-compliant metrological characterisation of low-cost data acquisition chains"
 version: 0.2.0
 date-released: 2026-12-25
+doi: "10.5281/zenodo.25640937"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25640937"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25640938"
+    description: "Version 0.2.0"
 license: MIT
 repository-code: "https://github.com/ThermalProjects/pymetrology"
 authors:

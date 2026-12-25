@@ -1,5 +1,8 @@
 # pymetrology
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25640937.svg)](https://doi.org/10.5281/zenodo.25640937)
+[![PyPI](https://img.shields.io/pypi/v/pymetrology)](https://pypi.org/project/pymetrology/)
+
 **GUM-compliant metrological characterisation of low-cost data acquisition chains.**
 
 Created and maintained by **Miguel F. Ferrer Pareja** ([ORCID](https://orcid.org/0009-0000-7518-3583)), PhD candidate in the Doctoral Programme in Telecommunication Technologies and Computational Engineering, University Institute of Intelligent Systems and Numerical Applications in Engineering (SIANI), University of Las Palmas de Gran Canaria.
@@ -78,7 +81,10 @@ print(enob_sine(v, fs=5000, bits=12, vref=3.3).summary())
 ## Citation
 
 If you use `pymetrology` in your research, please cite it using the metadata
-in [`CITATION.cff`](CITATION.cff).
+in [`CITATION.cff`](CITATION.cff). The concept DOI
+[10.5281/zenodo.25640937](https://doi.org/10.5281/zenodo.25640937) always
+resolves to the latest version; version 0.2.0 is
+[10.5281/zenodo.25640938](https://doi.org/10.5281/zenodo.25640938).
 
 ## License
 
